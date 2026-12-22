@@ -1,6 +1,9 @@
 #include "imagelite/image.h"
-#include <iostream>
 #include <stdexcept>
+
+#ifdef IMAGELITE_DEBUG
+#include <iostream>
+#endif
 
 // Include stb_image implementation (only in one cpp file)
 #define STB_IMAGE_IMPLEMENTATION

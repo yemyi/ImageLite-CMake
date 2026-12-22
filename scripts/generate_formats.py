@@ -1,3 +1,21 @@
+import os
+
+
+def output_path():
+    # 无论从哪个目录运行，都生成到 libs/core 的头文件目录
+    return os.path.normpath(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "..",
+            "libs",
+            "core",
+            "include",
+            "imagelite",
+            "formats.h",
+        )
+    )
+
+
 formats = [
     {
         "name": "JPEG",
@@ -8,11 +26,12 @@ formats = [
     {"name": "BMP", "extension": ".bmp", "description": "Bitmap Image File"},
 ]
 
-with open("include/imagelite/formats.h", "w") as f:
+with open(output_path(), "w") as f:
     f.write("// Auto-generated file - DO NOT EDIT\n")
     f.write("#pragma once\n\n")
-    f.write("#include <string>\n")
-    f.write("#include <array>\n\n")
+    f.write("#include <array>\n")
+    f.write("#include <cstddef>\n")
+    f.write("#include <string>\n\n")
     f.write("namespace imagelite {\n\n")
 
     f.write("struct ImageFormat {\n")

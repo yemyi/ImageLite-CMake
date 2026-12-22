@@ -1,7 +1,6 @@
 #include "imagelite/filters.h"
 #include "imagelite/log.h"
 #include <algorithm>
-#include <vector>
 
 namespace imagelite {
 namespace filters {
@@ -77,7 +76,7 @@ Image blur(const Image &source, int radius) {
         }
     }
 
-    LOG_DEBUG("Debug日志：Blur applied successfully");
+    LOG_DEBUG("Debug 日志：Blur applied successfully");
     return result;
 }
 

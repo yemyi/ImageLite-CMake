@@ -1,6 +1,8 @@
 #pragma once
+#ifdef IMAGELITE_ENABLE_LOGGING
 #include <iostream>
 #include <string>
+#endif
 
 namespace imagelite {
 
