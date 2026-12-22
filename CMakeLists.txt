@@ -40,6 +40,25 @@ add_custom_target(run
     COMMENT "Running the CLI tool with sample arguments"
 )
 
+# Pre-build command
+add_custom_command(
+    TARGET imagelite
+    PRE_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+        "${CMAKE_SOURCE_DIR}/README.md"
+        "${CMAKE_BINARY_DIR}/bin/README.md"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/temp"
+    COMMENT "Setting up build environment"
+)
+
+# Post-build command
+add_custom_command(
+    TARGET imagelite
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E rm -rf "${CMAKE_BINARY_DIR}/temp"
+    COMMENT "Post-build cleanup"
+)
+
 target_link_libraries(imagelite
     PRIVATE
         imagelite_core
