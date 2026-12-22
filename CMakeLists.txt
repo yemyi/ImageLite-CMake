@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
-project(ImageLite)
+project(ImageLite
+    VERSION 1.0.3
+    DESCRIPTION "A lightweight C++ image processing library and CLI tool"
+)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -10,6 +13,24 @@ add_subdirectory(libs/filters)
 
 add_executable(imagelite 
     apps/cli/src/main.cpp
+)
+
+add_custom_command(
+    OUTPUT "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMAND ${CMAKE_COMMAND} -E echo "ImageLite Build Information" > "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMAND ${CMAKE_COMMAND} -E echo "CMake Version: ${CMAKE_VERSION}" >> "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMAND ${CMAKE_COMMAND} -E echo "C++ Compiler: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}" >> "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMAND ${CMAKE_COMMAND} -E echo "System: ${CMAKE_SYSTEM_NAME} ${CMAKE_SYSTEM_VERSION}" >> "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMAND ${CMAKE_COMMAND} -E echo "Project Version: ${PROJECT_VERSION}" >> "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMAND ${CMAKE_COMMAND} -E echo "Project Description: ${PROJECT_DESCRIPTION}" >> "${CMAKE_BINARY_DIR}/build_info.txt"
+    COMMENT "Creating detailed build information file"
+    DEPENDS "${CMAKE_CURRENT_LIST_FILE}"
+    VERBATIM
+)
+
+add_custom_target(
+    build_info ALL
+    DEPENDS ${CMAKE_BINARY_DIR}/build_info.txt
 )
 
 add_custom_target(run
